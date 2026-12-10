@@ -44,6 +44,8 @@ class EntitySpecificationTest extends AbstractBaseTest {
 	@Autowired
 	private TestEntityRepository testEntityRepository;
 
+	private static final String DATE_FORMAT = "yyyy-MM-dd";
+	
 	@Test
 	void testStringFieldEquals(TestInfo testInfo) {
 		printTestName(testInfo);
@@ -213,7 +215,7 @@ class EntitySpecificationTest extends AbstractBaseTest {
 		TableEnum table = TableEnum.TEST_ENTITY;
 		
 		var entityClass = table.getEntity();
-		var entitySpec = new EntitySpecification<>(entityClass, "dateField|dateIs|2025-11-26");
+		var entitySpec = new EntitySpecification<>(entityClass, "dateField|dateIs|2025-11-26T10:52:27.000Z");
 		testEntityRepository.saveAll(List.of(testEntity1(), testEntity2()));
 
 		@SuppressWarnings({ "rawtypes", "unchecked" })
@@ -227,7 +229,7 @@ class EntitySpecificationTest extends AbstractBaseTest {
 		TableEnum table = TableEnum.TEST_ENTITY;
 		
 		var entityClass = table.getEntity();
-		var entitySpec = new EntitySpecification<>(entityClass, "dateField|dateIsNot|9999-01-01");
+		var entitySpec = new EntitySpecification<>(entityClass, "dateField|dateIsNot|9999-01-01T10:52:27.000Z");
 		testEntityRepository.saveAll(List.of(testEntity1(), testEntity2()));
 
 		@SuppressWarnings({ "rawtypes", "unchecked" })
@@ -241,7 +243,7 @@ class EntitySpecificationTest extends AbstractBaseTest {
 		TableEnum table = TableEnum.TEST_ENTITY;
 		
 		var entityClass = table.getEntity();
-		var entitySpec = new EntitySpecification<>(entityClass, "dateField|dateBefore|2025-11-27");
+		var entitySpec = new EntitySpecification<>(entityClass, "dateField|dateBefore|2025-11-29T10:52:27.000Z");
 		testEntityRepository.saveAll(List.of(testEntity1(), testEntity2()));
 
 		@SuppressWarnings({ "rawtypes", "unchecked" })
@@ -255,7 +257,7 @@ class EntitySpecificationTest extends AbstractBaseTest {
 		TableEnum table = TableEnum.TEST_ENTITY;
 		
 		var entityClass = table.getEntity();
-		var entitySpec = new EntitySpecification<>(entityClass, "dateField|dateAfter|2025-11-27");
+		var entitySpec = new EntitySpecification<>(entityClass, "dateField|dateAfter|2025-11-27T10:52:27.000Z");
 		testEntityRepository.saveAll(List.of(testEntity1(), testEntity2()));
 
 		@SuppressWarnings({ "rawtypes", "unchecked" })
@@ -269,7 +271,7 @@ class EntitySpecificationTest extends AbstractBaseTest {
 		TableEnum table = TableEnum.TEST_ENTITY;
 		
 		var entityClass = table.getEntity();
-		var entitySpec = new EntitySpecification<>(entityClass, "dateField|equals|2025-11-27");
+		var entitySpec = new EntitySpecification<>(entityClass, "dateField|equals|2025-11-26T10:52:27.000Z");
 		testEntityRepository.saveAll(List.of(testEntity1(), testEntity2()));
 
 		@SuppressWarnings({ "rawtypes", "unchecked" })
@@ -476,7 +478,7 @@ class EntitySpecificationTest extends AbstractBaseTest {
 		var te1 = new TestEntity();
 		te1.setNaturalKey("someString");
 		try {
-			te1.setDateField(new SimpleDateFormat(EntitySpecification.DATE_FORMAT).parse("2025-11-26"));
+			te1.setDateField(new SimpleDateFormat(DATE_FORMAT).parse("2025-11-26"));
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}
@@ -487,7 +489,7 @@ class EntitySpecificationTest extends AbstractBaseTest {
 		var te1 = new TestEntity();
 		te1.setNaturalKey("someString two");
 		try {
-			te1.setDateField(new SimpleDateFormat(EntitySpecification.DATE_FORMAT).parse("2025-11-29"));
+			te1.setDateField(new SimpleDateFormat(DATE_FORMAT).parse("2025-11-29"));
 		} catch (ParseException e) {
 			e.printStackTrace();
 		}

@@ -32,18 +32,20 @@ import lombok.extern.slf4j.Slf4j;
 public class EntitySpecification<T extends JpaEntity> implements Specification<T> {
 
 	private static final long serialVersionUID = 1L;
-	protected static final String DATE_FORMAT = "yyyy-MM-dd";
+//	protected static final String DATE_FORMAT = "yyyy-MM-dd";
 	protected static final String INVALID_FIELD_NAME_MESSAGE = "Field name [{}] not found.";
 	protected static final String INVALID_DATA_TYPE_MESSAGE = "Field data type [{}], not supported.";
 	protected static final String INVALID_OPERATOR_FOR_DATATYPE = "Invalid operator [{}] for [{}] datatype.";
 	protected static final String INVALID_DATE_FORMAT = "Invalid date format [{}].";
+	protected static final String EMPTY_SPECIFICATION = "Specification is empty.";
 	record Filter(String field, QueryOperatorEnum operator, String value) {}
 	private transient List<Filter> filterList = new ArrayList<>();
 	private transient Class<T> entityClass;
 
 	public EntitySpecification(Class<T> entity, String searchCriteria) {
 		if (StringUtils.isEmpty(searchCriteria)) {
-			return;
+			LOGGER.error(EMPTY_SPECIFICATION);
+			LOGGER.error("Due to exception(s), returning null Specification.");
 		}
 		this.entityClass = entity;
 		filterList = Arrays.stream(searchCriteria.split(","))
@@ -56,6 +58,10 @@ public class EntitySpecification<T extends JpaEntity> implements Specification<T
 			            parts[2]
 			        ))
 			    .toList();
+		if (filterList.isEmpty()) {
+			LOGGER.error(EMPTY_SPECIFICATION);
+			LOGGER.error("Due to exception(s), returning null Specification.");
+		}
 	}
 
 	@Override
@@ -187,10 +193,10 @@ public class EntitySpecification<T extends JpaEntity> implements Specification<T
 		Date dateValue;
 		try {
 			// avoid using SimpleDateFormat use DateTimeFormatter instead
-			LocalDate ld = LocalDate.parse(value, DateTimeFormatter.ofPattern(DATE_FORMAT));
+			LocalDate ld = LocalDate.parse(value, DateTimeFormatter.ISO_DATE_TIME);
 			dateValue = Date.from(ld.atStartOfDay(ZoneId.systemDefault()).toInstant());
 		} catch (DateTimeParseException _) {
-			var exceptionMessage = MessageFormatter.format(INVALID_DATE_FORMAT, inputFilter.value()).getMessage();
+			var exceptionMessage = MessageFormatter.format(INVALID_DATE_FORMAT+"XXXXXXXXXXXXXxx", inputFilter.value()).getMessage();
 			LOGGER.error(exceptionMessage);
 			throw new ApplicationException(exceptionMessage);
 		}

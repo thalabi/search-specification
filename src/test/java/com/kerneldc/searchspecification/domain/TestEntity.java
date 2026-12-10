@@ -1,5 +1,7 @@
 package com.kerneldc.searchspecification.domain;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.Date;
 
 import jakarta.persistence.Entity;
@@ -16,7 +18,14 @@ public class TestEntity extends AbstractPersistableEntity {
 	@Setter(AccessLevel.NONE)
 	private String naturalKey;
 	
+//	private String stringField;
+//	private Short shortField;
+//	private Integer integerField;
+//	private Double doubleField;
+//	private Float floatField;
+//	private BigDecimal bigDecimalField;
 	private Date dateField;
+//	private LocalDateTime localDateTimeField;
 	
 	private Byte unhandledDataTypeField;
 
