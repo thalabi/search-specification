@@ -32,7 +32,6 @@ import lombok.extern.slf4j.Slf4j;
 public class EntitySpecification<T extends JpaEntity> implements Specification<T> {
 
 	private static final long serialVersionUID = 1L;
-//	protected static final String DATE_FORMAT = "yyyy-MM-dd";
 	protected static final String INVALID_FIELD_NAME_MESSAGE = "Field name [{}] not found.";
 	protected static final String INVALID_DATA_TYPE_MESSAGE = "Field data type [{}], not supported.";
 	protected static final String INVALID_OPERATOR_FOR_DATATYPE = "Invalid operator [{}] for [{}] datatype.";
@@ -44,8 +43,8 @@ public class EntitySpecification<T extends JpaEntity> implements Specification<T
 
 	public EntitySpecification(Class<T> entity, String searchCriteria) {
 		if (StringUtils.isEmpty(searchCriteria)) {
-			LOGGER.error(EMPTY_SPECIFICATION);
-			LOGGER.error("Due to exception(s), returning null Specification.");
+			LOGGER.info(EMPTY_SPECIFICATION);
+			return;
 		}
 		this.entityClass = entity;
 		filterList = Arrays.stream(searchCriteria.split(","))
